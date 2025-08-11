@@ -1,0 +1,41 @@
+{
+  "name": "@resatugurulu/kv-storage",
+  "version": "1.0.0",
+  "description": "LSM-Tree based Key-Value Storage System with WAL, Compaction and Visual Dashboard",
+  "author": "Resat Ugurulu",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/resatugurulu/kv-storage"
+  },
+  "keywords": [
+    "lsm-tree",
+    "key-value",
+    "storage",
+    "wal",
+    "sstable",
+    "compaction",
+    "database"
+  ],
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter backend dev\" \"pnpm --filter frontend dev\"",
+    "build": "pnpm --filter '*' build",
+    "test": "pnpm --filter '*' test",
+    "clean": "pnpm --filter '*' clean",
+    "docker:up": "./dev.sh",
+    "docker:down": "./stop.sh",
+    "docker:logs": "docker compose logs -f"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}

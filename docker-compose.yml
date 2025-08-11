@@ -1,0 +1,41 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kv-storage-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backend/src:/app/src
+      - ./shared:/app/shared
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=development
+    networks:
+      - kv-storage-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: kv-storage-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/vite.config.ts:/app/vite.config.ts
+      - ./shared:/app/shared
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - backend
+    networks:
+      - kv-storage-network
+
+networks:
+  kv-storage-network:
+    driver: bridge
+
+volumes:
+  data:
